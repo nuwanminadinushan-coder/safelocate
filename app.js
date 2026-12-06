@@ -16,9 +16,9 @@ const store = {
 
 // ---------------- Map ----------------
 const map = L.map('map', { zoomControl: true, worldCopyJump: true }).setView([7.87, 80.77], 7);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
   maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  attribution: 'Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, OpenStreetMap contributors',
 }).addTo(map);
 
 const areaLayer = L.layerGroup().addTo(map);

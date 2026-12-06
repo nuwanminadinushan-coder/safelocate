@@ -41,7 +41,7 @@ const CSP = [
   "script-src 'self' https://cdn.jsdelivr.net https://unpkg.com",
   "style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data: https://*.tile.openstreetmap.org https://*.basemaps.cartocdn.com https://unpkg.com",
+  "img-src 'self' data: https://server.arcgisonline.com https://*.tile.openstreetmap.org https://unpkg.com",
   "connect-src 'self' https://cdn.jsdelivr.net https://nominatim.openstreetmap.org",
   "frame-ancestors 'none'",
   "base-uri 'none'",
@@ -50,7 +50,7 @@ const CSP = [
 function baseHeaders(extra = {}) {
   return {
     'X-Content-Type-Options': 'nosniff',
-    'Referrer-Policy': 'no-referrer',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Permissions-Policy': 'geolocation=(self), camera=(), microphone=()',
     'Content-Security-Policy': CSP,
     'Cache-Control': 'no-store',
