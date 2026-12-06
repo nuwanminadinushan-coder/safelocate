@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <title>SafeLocate — consent-based location sharing</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+    </div>
+    <h1>SafeLocate</h1>
+    <span class="tag">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
+      Consent-only GPS
+    </span>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <!-- Step 1: lookup -->
+      <div class="card">
+        <h2><span class="step">1</span> Look up a number</h2>
+        <p class="sub">Shows what the number itself reveals: country, line type and the original network. This never shows where the person is.</p>
+        <form id="lookupForm" autocomplete="off">
+          <label for="country">Country code</label>
+          <div class="phone-row">
+            <select id="country" aria-label="Country code"></select>
+            <input id="phone" type="tel" inputmode="tel" placeholder="77 123 4567" aria-label="Phone number" required />
+          </div>
+          <button class="btn block" type="submit">Look up number</button>
+          <div id="lookupError" class="error hidden" role="alert"></div>
+        </form>
+
+        <div id="lookupResult" class="hidden">
+          <div class="info-grid">
+            <div class="info wide"><div class="k">Number</div><div class="v" id="rNumber">—</div></div>
+            <div class="info"><div class="k">Country</div><div class="v" id="rCountry">—</div></div>
+            <div class="info"><div class="k">Region</div><div class="v" id="rRegion">—</div></div>
+            <div class="info"><div class="k">Line type</div><div class="v" id="rType">—</div></div>
+            <div class="info"><div class="k">Network</div><div class="v" id="rCarrier">—</div></div>
+          </div>
+          <div class="note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span>Network is the operator the number range was originally assigned to; ported numbers may differ. The map shows the area linked to the number, not the person.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: request -->
+      <div class="card" id="requestCard">
+        <h2><span class="step">2</span> Ask them to share their location</h2>
+        <p class="sub">They receive a private link. Their exact location appears only if they open it and allow location access on their own device. They can stop at any time.</p>
+        <form id="requestForm">
+          <label for="requester">Your name (shown to them)</label>
+          <input id="requester" maxlength="60" placeholder="e.g. Dinushan" required />
+          <label for="note">Message (optional)</label>
+          <input id="note" maxlength="200" placeholder="e.g. Picking you up — where are you?" />
+          <label for="minutes">Share for</label>
+          <select id="minutes">
+            <option value="15">15 minutes</option>
+            <option value="60" selected>1 hour</option>
+            <option value="240">4 hours</option>
+            <option value="480">8 hours</option>
+          </select>
+          <button class="btn block" type="submit" id="createBtn">Create secure share link</button>
+          <div id="requestError" class="error hidden" role="alert"></div>
+        </form>
+
+        <div id="sendBox" class="hidden">
+          <label>Secure share link</label>
+          <div class="linkbox">
+            <input id="shareUrl" readonly />
+            <button class="btn small ghost" id="copyBtn" type="button">Copy</button>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <a class="btn small" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn small ghost" id="smsBtn">SMS</a>
+            <button class="btn small ghost" id="nativeShareBtn" type="button">Share…</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: live -->
+      <div class="card hidden" id="liveCard">
+        <h2 style="justify-content:space-between">
+          <span style="display:flex;align-items:center;gap:8px"><span class="step">3</span> Live location</span>
+          <span class="status-pill pending" id="statusPill"><span class="dot"></span><span id="statusText">Waiting</span></span>
+        </h2>
+        <p class="sub" id="liveSub">Waiting for them to open the link and allow location access.</p>
+        <div class="info-grid">
+          <div class="info"><div class="k">Last update</div><div class="v" id="lUpdated">—</div></div>
+          <div class="info"><div class="k">Accuracy</div><div class="v" id="lAccuracy">—</div></div>
+          <div class="info"><div class="k">Speed</div><div class="v" id="lSpeed">—</div></div>
+          <div class="info"><div class="k">Expires</div><div class="v" id="lExpires">—</div></div>
+          <div class="info wide"><div class="k">Coordinates</div><div class="v" id="lCoords">—</div></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn small ghost" id="centerBtn" type="button">Center map</button>
+          <a class="btn small ghost hidden" id="gmapsBtn" target="_blank" rel="noopener">Open in Google Maps</a>
+          <button class="btn small danger" id="cancelBtn" type="button">End request</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-wrap" aria-label="Map">
+      <div id="map"></div>
+      <div class="map-legend" id="legend">Look up a number or start a share request.</div>
+    </section>
+  </main>
+
+  <p class="footer">Locations are kept in memory only while sharing is active and erased when it ends. <a href="/privacy">Privacy</a></p>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

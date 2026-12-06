@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="robots" content="noindex" />
+  <title>Location share request — SafeLocate</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+    </div>
+    <h1>SafeLocate</h1>
+  </header>
+
+  <main class="consent">
+    <div class="card" id="loading"><p class="sub" style="margin:0">Loading request…</p></div>
+
+    <div class="card hidden" id="invalid">
+      <h2>Link not available</h2>
+      <p class="sub" id="invalidMsg" style="margin:0">This link is invalid, has expired, or was cancelled.</p>
+    </div>
+
+    <div class="card hidden" id="ask">
+      <div class="hero">
+        <div class="logo" style="width:56px;height:56px;border-radius:18px;margin:0 auto">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        </div>
+        <div class="big"><span id="who">Someone</span> wants to see your location</div>
+        <p class="sub" style="margin:0">Nothing is shared unless you choose to.</p>
+      </div>
+      <div class="quote hidden" id="noteBox"></div>
+      <ul>
+        <li>If you agree, your phone will ask for location permission.</li>
+        <li><b id="who2">They</b> will see your live position on a map until <b id="until">—</b>.</li>
+        <li>You can stop sharing at any time; closing this page also stops it.</li>
+        <li>Your location is erased from the server when sharing ends.</li>
+      </ul>
+      <button class="btn block" id="shareBtn" type="button">Share my live location</button>
+      <button class="btn block ghost" id="declineBtn" type="button" style="margin-top:8px">No thanks</button>
+      <div class="error hidden" id="shareErr" role="alert"></div>
+    </div>
+
+    <div class="card hidden" id="sharing">
+      <h2 style="justify-content:space-between">
+        <span>Sharing your location</span>
+        <span class="status-pill live"><span class="dot"></span>Live</span>
+      </h2>
+      <p class="sub">With <b id="who3">—</b> · ends <span id="until2">—</span>. Keep this page open for live updates.</p>
+      <div class="mini-map" id="map"></div>
+      <div class="info-grid">
+        <div class="info"><div class="k">Accuracy</div><div class="v" id="acc">—</div></div>
+        <div class="info"><div class="k">Last sent</div><div class="v" id="sent">—</div></div>
+      </div>
+      <button class="btn block danger" id="stopBtn" type="button">Stop sharing</button>
+    </div>
+
+    <div class="card hidden" id="done">
+      <h2 id="doneTitle">Sharing stopped</h2>
+      <p class="sub" id="doneMsg" style="margin:0">Your location is no longer being shared and has been erased from the server.</p>
+    </div>
+
+    <p class="footer"><a href="/privacy">How SafeLocate handles your data</a></p>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="/share.js"></script>
+</body>
+</html>

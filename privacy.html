@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy — SafeLocate</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar"><h1><a href="/" style="color:inherit;text-decoration:none">SafeLocate</a></h1></header>
+  <main class="consent">
+    <div class="card">
+      <h2>How SafeLocate handles location</h2>
+      <ul>
+        <li><b>A phone number never reveals a location.</b> Number lookup only reads what is encoded in the number: country, line type, and the network the number range was assigned to. It is computed in your browser.</li>
+        <li><b>Exact location requires consent.</b> GPS is only sent from the device of the person who opens a share link, presses “Share”, and allows their device's location permission.</li>
+        <li><b>Sharing is time-limited</b> (up to 8 hours) and can be stopped at any time by the person sharing. Closing the page also stops it.</li>
+        <li><b>Nothing is stored long-term.</b> Locations are held in server memory only while sharing is active and are erased when sharing stops, expires, or the requester ends it. There are no accounts, no database and no analytics.</li>
+        <li><b>Links are private.</b> Each request uses separate random tokens: the share link can only send a location, and only the requester's browser can view it.</li>
+        <li>Map tiles come from OpenStreetMap/CARTO and the number-area outline from OpenStreetMap Nominatim; those services see standard web requests from your browser.</li>
+      </ul>
+      <p class="sub" style="margin-top:14px">Never use SafeLocate to track someone without their knowledge. Covert tracking is illegal in many countries.</p>
+    </div>
+  </main>
+</body>
+</html>
