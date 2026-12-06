@@ -16,14 +16,9 @@ const store = {
 
 // ---------------- Map ----------------
 const map = L.map('map', { zoomControl: true, worldCopyJump: true }).setView([7.87, 80.77], 7);
-const tiles = {
-  light: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-  dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-};
-const dark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
-L.tileLayer(dark ? tiles.dark : tiles.light, {
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 }).addTo(map);
 
 const areaLayer = L.layerGroup().addTo(map);

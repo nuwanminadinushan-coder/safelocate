@@ -83,8 +83,8 @@ function onPosition(pos) {
 function startSharingUI(p) {
   show('sharing');
   map = L.map('map', { zoomControl: false, attributionControl: true }).setView([p.lat, p.lng], 16);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO',
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '&copy; OpenStreetMap contributors',
   }).addTo(map);
   marker = L.marker([p.lat, p.lng], {
     icon: L.divIcon({ className: '', html: '<div class="live-marker"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }),
